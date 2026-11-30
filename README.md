@@ -1,6 +1,6 @@
 # Ahnen 🌳
 
-A local-first family tree web application built with **.NET 10 Blazor** (Interactive Server) and a
+A local-first family tree web application built with **.NET 11 Blazor** (Interactive Server) and a
 TypeScript visualization layer based on [Topola](https://github.com/PeWu/topola) (Apache-2.0), d3,
 and Three.js (MIT).
 
@@ -64,7 +64,7 @@ is known. Date fields also accept qualifiers such as `about`, `before`, and `aft
 
 ## Running locally
 
-Requirements: [.NET 10 SDK](https://dotnet.microsoft.com/download) and [Node.js](https://nodejs.org)
+Requirements: [.NET 11 SDK](https://dotnet.microsoft.com/download) and [Node.js](https://nodejs.org)
 (Node is only needed to build the TypeScript tree module).
 
 ```bash
@@ -165,7 +165,7 @@ npm --prefix Ahnen.Web test
 `Ahnen.Core.Tests` covers the shared domain model, dates, validation, persistence, editing state,
 relationships, photos, logging, helpers, and resources independently of the web host.
 `Ahnen.Tests` covers web configuration, chart mapping, sample datasets, and Blazor log rendering.
-All projects target `net10.0`; building and testing the solution does not require Windows.
+All projects target `net11.0`; building and testing the solution does not require Windows.
 
 ## Deployment
 
@@ -258,7 +258,7 @@ table, so exportability cannot silently break.
 ## Architecture
 
 ```
-Ahnen.Core/        shared net10.0 library (no ASP.NET dependency), used by Web and available to future hosts
+Ahnen.Core/        shared net11.0 library (no ASP.NET dependency), used by Web and available to future hosts
 ├── Models/        GEDCOM 7-aligned domain model + GedcomDate parser
 ├── Services/      DataStore (JSON persistence, CRUD, undo, validation; storage location is
 │                  supplied by the host via DataStoreOptions; a failed save rolls back state),

@@ -8,7 +8,7 @@ COPY Ahnen.Web/tsconfig.json ./
 RUN mkdir -p wwwroot/js && npm run build
 
 # Build the .NET app
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY Ahnen.Core/Ahnen.Core.csproj Ahnen.Core/
 COPY Ahnen.Web/Ahnen.Web.csproj Ahnen.Web/
@@ -20,7 +20,7 @@ COPY --from=client /src/wwwroot/js Ahnen.Web/wwwroot/js
 RUN dotnet publish Ahnen.Web/Ahnen.Web.csproj -c Release -o /app /p:BuildClientSkip=true
 
 # Runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_URLS=http://+:8080
