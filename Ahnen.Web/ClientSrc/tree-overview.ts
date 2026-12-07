@@ -22,11 +22,11 @@ export const CHIP_SCALE = 0.7;
 export const TILE_SCALE = 0.28;
 
 export interface OverviewRenderOptions {
-  /** Width/height ratio of the viewport, used to pack separate families. */
-  aspect?: number;
   selectedId?: string | null;
   scale?: number;
   onClick?: (info: IndiInfo) => void;
+  isCurrent?: () => boolean;
+  onWarnings?: (warnings: Set<string>) => void;
 }
 
 type OverviewNode = ReturnType<typeof makeNode>;
@@ -37,22 +37,19 @@ function makeNode(id: string, person: string, generation: number) {
   })), { id });
 }
 
-function visibleCards(layout: OverviewLayout): OverviewCard[] {
-  return layout.cards.filter(card => !card.ghost);
-}
-
-/** One Topola card per person; ghost placements remain routing anchors only. */
-export function overviewNodes(
-  data: JsonGedcomData, rootId: string | null, renderer: Renderer, horizontal: boolean, aspect = 16 / 9
-): { nodes: OverviewNode[]; layout: OverviewLayout } {
+/** Measures Topola cards before laying out one node per person. */
+export async function overviewNodes(
+  data: JsonGedcomData, rootId: string | null, renderer: Renderer, horizontal: boolean
+): Promise<{ nodes: OverviewNode[]; layout: OverviewLayout }> {
   const probes = data.indis.map(person => makeNode(person.id, person.id, 0));
   renderer.updateNodes(probes);
-  const layout = layoutOverview(data, rootId, {
+  const layout = await layoutOverview(data, rootId, {
     cardWidth: Math.max(0, ...probes.map(node => node.data.width ?? 0)),
     cardHeight: Math.max(0, ...probes.map(node => node.data.height ?? 0)),
-    horizontal, aspect
+    cardSizes: new Map(probes.map(node => [node.id, { width: node.data.width ?? 0, height: node.data.height ?? 0 }])),
+    horizontal
   });
-  const nodes = visibleCards(layout).map(card =>
+  const nodes = layout.cards.map(card =>
     Object.assign(makeNode(card.id, card.person, card.generation), { x: card.x, y: card.y }));
   renderer.updateNodes(nodes);
   return { nodes, layout };
@@ -84,12 +81,14 @@ export function markSelected(svgElement: Element, personId: string | null): void
     .classed('selected', item => !!personId && ('person' in item ? item.person : personOf(item)) === personId);
 }
 
-/** Uses Topola's cards with a family-unit layout: couples side by side, right-angle links to children. */
-export function renderOverview(
+/** Uses Topola's cards with one global generation-ranked relationship graph. */
+export async function renderOverview(
   data: JsonGedcomData, rootId: string | null, renderer: Renderer, horizontal: boolean,
   extra: OverviewRenderOptions = {}
-): ChartInfo {
-  const { nodes, layout } = overviewNodes(data, rootId, renderer, horizontal, extra.aspect);
+): Promise<ChartInfo | null> {
+  const { nodes, layout } = await overviewNodes(data, rootId, renderer, horizontal);
+  if (extra.isCurrent && !extra.isCurrent()) return null;
+  extra.onWarnings?.(layout.warnings);
   const util = new ChartUtil({ data: new JsonDataProvider(data), renderer, svgSelector: '#topolaChart', animate: false });
   const svg = util.getSvgForRendering();
   const group = svg.select<SVGGElement>('g');
@@ -114,37 +113,41 @@ export function renderOverview(
     });
 
   const animationPromise = util.renderNodes(nodes, svg);
-  const cards = group.selectAll<SVGGElement, OverviewNode>('g.node').classed('ghost', node => node.id.includes('~'));
+  const cards = group.selectAll<SVGGElement, OverviewNode>('g.node');
 
   group.append('g').attr('class', 'overview-layer overview-junctions')
     .selectAll('circle').data(layout.junctions.filter(junction => junction.hasChildren)).join('circle')
-    .attr('class', junction => `overview-junction status-${junction.status}${junction.continued ? ' continued' : ''}`)
+    .attr('class', junction => `overview-junction status-${junction.status}`)
     .attr('cx', junction => junction.x).attr('cy', junction => junction.y).attr('r', 4.5);
 
   const people = new Map(data.indis.map(person => [person.id, person as OverviewIndi]));
-  const width = Math.max(0, ...nodes.map(node => node.data.width ?? 0));
-  const height = Math.max(0, ...nodes.map(node => node.data.height ?? 0));
   const chips = group.append('g').attr('class', 'overview-layer overview-chips')
-    .selectAll<SVGGElement, OverviewCard>('g').data(visibleCards(layout)).join('g')
-    .attr('class', card => `overview-chip ${sexKind(people.get(card.person)?.sex)}${card.ghost ? ' ghost' : ''}`)
-    .attr('transform', card => `translate(${card.x - width / 2},${card.y - height / 2})`);
-  chips.append('rect').attr('width', width).attr('height', height).attr('rx', 8);
+    .selectAll<SVGGElement, OverviewCard>('g').data(layout.cards).join('g')
+    .attr('class', card => `overview-chip ${sexKind(people.get(card.person)?.sex)}`)
+    .attr('transform', card => `translate(${card.x - card.width / 2},${card.y - card.height / 2})`);
+  chips.append('rect').attr('width', card => card.width).attr('height', card => card.height).attr('rx', 8);
   chips.each(function (card) {
+    const { width, height } = card;
+    const nameSize = Math.min(24, height * 0.2);
     const person = people.get(card.person);
     const element = select(this);
     const given = person?.firstName ?? '';
     const surname = person?.lastName ?? '';
     const years = `${person?.birthYear ?? ''}${person?.deceased ? ' †' : ''}`.trim();
     element.append('text').attr('class', 'tile-initial').attr('x', width / 2).attr('y', height * 0.68)
+      .style('font-size', `${Math.min(72, height * 0.68)}px`)
       .text((given || surname || '?').slice(0, 1));
     const nameLine = (css: string, text: string, y: number) => {
-      const line = element.append('text').attr('class', css).attr('x', width / 2).attr('y', y).text(truncate(text, 16));
+      const line = element.append('text').attr('class', css).attr('x', width / 2).attr('y', y)
+        .style('font-size', `${nameSize}px`).text(truncate(text, 16));
       // Long names are squeezed instead of spilling out of the chip.
-      if (Math.min(text.length, 16) * 14 > width - 12) line.attr('textLength', width - 12).attr('lengthAdjust', 'spacingAndGlyphs');
+      if (Math.min(text.length, 16) * nameSize * 0.6 > width - 12)
+        line.attr('textLength', width - 12).attr('lengthAdjust', 'spacingAndGlyphs');
     };
     nameLine('chip-given', given, height * 0.3);
     nameLine('chip-surname', surname, height * 0.56);
-    element.append('text').attr('class', 'chip-years').attr('x', width / 2).attr('y', height * 0.84).text(years);
+    element.append('text').attr('class', 'chip-years').attr('x', width / 2).attr('y', height * 0.84)
+      .style('font-size', `${Math.min(18, height * 0.17)}px`).text(years);
     element.append('title').text([given, surname].filter(Boolean).join(' '));
   });
   chips.on('click', (event: MouseEvent, card) =>
@@ -159,6 +162,8 @@ export function renderOverview(
     cards.classed('related', node => active && roles.has(personOf(node)));
     chips.classed('related', card => active && roles.has(card.person));
     links.classed('related', link => active && !!link.family && families.has(link.family));
+    group.selectAll<SVGCircleElement, OverviewLayout['junctions'][number]>('circle.overview-junction')
+      .classed('related', junction => active && families.has(junction.family));
   };
   cards.on('mouseenter', (_: MouseEvent, node) => setFocus(personOf(node))).on('mouseleave', () => setFocus(null));
   chips.on('mouseenter', (_: MouseEvent, card) => setFocus(card.person)).on('mouseleave', () => setFocus(null));
@@ -169,9 +174,9 @@ export function renderOverview(
 
   lastModel = {
     bounds: layout.bounds,
-    rects: visibleCards(layout).map(card => ({
-      x: card.x - width / 2, y: card.y - height / 2, width, height,
-      kind: card.ghost ? 'ghost' : sexKind(people.get(card.person)?.sex)
+    rects: layout.cards.map(({ x, y, width, height, person }) => ({
+      x: x - width / 2, y: y - height / 2, width, height,
+      kind: sexKind(people.get(person)?.sex)
     }))
   };
   const size: [number, number] = [layout.bounds.width, layout.bounds.height];

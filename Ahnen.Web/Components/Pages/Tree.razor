@@ -118,6 +118,11 @@
     else
     {
         <div class="tree-chart-wrap @(_selected is not null ? "with-panel" : "")">
+            <div class="tree2d-overlays" hidden="@(_opts.ViewMode != "2d")">
+                <div id="familyChartStatus" class="tree3d-status" role="status" hidden
+                     data-loading="@L["Tree_OverviewLoading"]" data-error="@L["Tree_OverviewError"]"
+                     data-cycle="@L["Tree_3dCycle"]" data-conflict="@L["Tree_3dConflictingLevels"]"></div>
+            </div>
             <div id="familyChart" class="tree-chart" style="display: @(_opts.ViewMode == "2d" ? "block" : "none")"></div>
             <div id="familyChart3d" class="tree-chart-3d" style="display: @(_opts.ViewMode == "3d" ? "block" : "none")"></div>
             <div class="tree3d-overlays" hidden="@(_opts.ViewMode != "3d")">

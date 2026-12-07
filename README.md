@@ -24,13 +24,15 @@ and Three.js (MIT).
   - Chart types: **Hourglass** (ancestors + descendants, default), **Relatives**, **Ancestors**,
     **Descendants**. Click a person to center the chart on them; Shift-click only shows details.
   - **Show all people** clears the selection and opens a temporary 2D overview including disconnected
-    families and isolated people. Each person appears once; couples sit side by side, a person married
-    several times is drawn once with the spouses on both sides in marriage order, and every marriage has
-    its own junction with right-angle links to the children (married solid, divorced/separated dashed,
+    families and isolated people. Each person appears once in one continuous Graphviz/Viz.js graph,
+    with every generation in a single shared band. Each partnership has
+    its own junction with routed links to the children (married solid, divorced/separated dashed,
     unmarried dotted, adopted children dashed). Generation lanes carry the same `G+n / G0 / G-n` labels
-    as the 3D view, and separate families are packed side by side to fit the window. Large families are
-    split into blocks that repeat the parents as faint dotted *ghost* cards (also used when a marriage
-    joins two branches). Zoomed out, cards turn into readable chips and then tiles; hover a person to
+    as the 3D view. Unrelated families align their local Generation 0 with the shared Generation 0.
+    Crowded generations expand the graph instead of wrapping branches or repeating parents;
+    cross-branch marriages connect directly to the same person cards. Contradictory ancestry is
+    preserved with a visible warning rather than dropping relationships. Layout runs locally in the
+    browser. Zoomed out, cards turn into readable chips and then tiles; hover a person to
     highlight their parents, partners and children; the minimap (bottom left) shows the visible area
     and pans on click/drag. Selecting a person returns to the preferred chart type; Shift-click
     still opens details without changing the view. In 3D, the button clears relationship highlighting.
