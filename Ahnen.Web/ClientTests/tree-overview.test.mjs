@@ -41,6 +41,7 @@ async function assertCoverage(input, horizontal) {
     assert(link.points.every(point => point.every(Number.isFinite)));
   }
   for (const link of layout.links) {
+    if (link.kind === 'connector') continue;
     const node = nodes.find(node => node.id === link.person);
     const endpoint = link.kind === 'spouse' ? link.points[0] : link.points.at(-1);
     assert(Math.abs(Math.abs(endpoint[0] - node.x) - node.data.width / 2) < 1 ||

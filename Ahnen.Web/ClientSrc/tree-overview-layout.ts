@@ -39,7 +39,7 @@ export interface OverviewJunction {
 }
 
 export interface OverviewLink {
-  kind: 'spouse' | 'child';
+  kind: 'spouse' | 'child' | 'connector';
   family: string;
   person: string;
   status: string;
@@ -148,6 +148,62 @@ function partners(family: OverviewFam, base: TreeLayout): string[] {
     .filter((id): id is string => !!id && base.people.has(id)))];
 }
 
+function crossesCard(from: [number, number], to: [number, number], card: OverviewCard): boolean {
+  let low = 0;
+  let high = 1;
+  for (const [axis, center, size] of [[0, card.x, card.width], [1, card.y, card.height]] as const) {
+    const min = center - size / 2;
+    const max = center + size / 2;
+    const delta = to[axis] - from[axis];
+    if (delta === 0) {
+      if (from[axis] <= min || from[axis] >= max) return false;
+    } else {
+      const a = (min - from[axis]) / delta;
+      const b = (max - from[axis]) / delta;
+      low = Math.max(low, Math.min(a, b));
+      high = Math.min(high, Math.max(a, b));
+    }
+  }
+  return low < high && high > 0 && low < 1;
+}
+
+function connectPartners(
+  cards: OverviewCard[], junctions: OverviewJunction[], links: OverviewLink[]
+): void {
+  const cardsByPerson = new Map(cards.map(card => [card.person, card]));
+  for (const junction of junctions) {
+    const spouses = links.filter(link => link.family === junction.family && link.kind === 'spouse');
+    if (spouses.length !== 2) continue;
+    const first = cardsByPerson.get(spouses[0].person)!;
+    const second = cardsByPerson.get(spouses[1].person)!;
+    if (first.y !== second.y) continue;
+    const [left, right] = first.x < second.x ? [first, second] : [second, first];
+    const start: [number, number] = [left.x + left.width / 2, left.y];
+    const end: [number, number] = [right.x - right.width / 2, right.y];
+    if (start[0] >= end[0] || cards.some(card => crossesCard(start, end, card))) continue;
+    const midpoint: [number, number] = [(start[0] + end[0]) / 2, start[1]];
+    let connector: [number, number][] | undefined;
+    if (junction.hasChildren) {
+      const target: [number, number] = [junction.x, junction.y];
+      const candidates: [number, number][][] = [
+        [midpoint, [midpoint[0], target[1]], target],
+        [midpoint, [target[0], midpoint[1]], target]
+      ];
+      connector = candidates.find(points => points.slice(1).every((point, index) =>
+        !cards.some(card => crossesCard(points[index], point, card))));
+      if (!connector) continue;
+    }
+    for (const spouse of spouses) {
+      const card = cardsByPerson.get(spouse.person)!;
+      spouse.points = [card === left ? start : end, midpoint];
+    }
+    if (connector) links.push({
+      kind: 'connector', family: junction.family, person: spouses[0].person,
+      status: junction.status, points: connector
+    });
+  }
+}
+
 export async function layoutOverview(
   input: JsonGedcomData, rootId: string | null, options: OverviewOptions
 ): Promise<OverviewLayout> {
@@ -236,7 +292,7 @@ export async function layoutOverview(
       name: `rank${familyLevel}`, graphAttributes: { rank: 'same' }, nodes: [{ name }]
     });
     const status = family.status ?? 'NONE';
-    const addEdge = (person: string, kind: OverviewLink['kind']) => {
+    const addEdge = (person: string, kind: 'spouse' | 'child') => {
       const id = `e${edgeLinks.size}`;
       const parent = kind === 'spouse';
       graph.edges!.push({
@@ -303,6 +359,7 @@ export async function layoutOverview(
     links.push({ ...link, points });
   }
   if (links.length !== edgeLinks.size) throw new Error('Graphviz omitted overview relationships.');
+  if (!options.horizontal) connectPartners(cards, junctions, links);
 
   const lanes: OverviewLane[] = levels.map(generation => {
     const card = cards.find(card => card.generation === generation)!;

@@ -93,6 +93,14 @@ function assertGraph(layout, input, horizontal) {
   for (const link of layout.links) {
     assert(link.points.length >= 2);
     link.points.forEach(([px, py]) => inside(px, py));
+    if (link.kind === 'connector') {
+      const junction = layout.junctions.find(item => item.family === link.family);
+      assert.deepEqual(link.points.at(-1), [junction.x, junction.y]);
+      const spouseLinks = layout.links.filter(item => item.family === link.family && item.kind === 'spouse');
+      assert.equal(spouseLinks.length, 2);
+      for (const spouse of spouseLinks) assert.deepEqual(spouse.points.at(-1), link.points[0]);
+      continue;
+    }
     const card = layout.cards.find(card => card.person === link.person);
     const endpoint = link.kind === 'spouse' ? link.points[0] : link.points.at(-1);
     const dx = Math.abs(endpoint[0] - card.x);
@@ -192,6 +200,101 @@ test('multiple marriages, childless families and single parents remain complete'
     family('f3', ['p', 's'], []), family('f4', ['a'], [])
   ]);
   assertGraph(await layoutOverview(input, 'p', options()), input, false);
+});
+
+test('eligible partners connect horizontally, with children branching at the midpoint', async () => {
+  const input = data(['p', 'q', 'child'], [family('f', ['p', 'q'], ['child'], { status: 'MARR' })]);
+  const layout = await layoutOverview(input, 'p', {
+    ...options(), cardSizes: new Map([['p', { width: 143, height: 110 }], ['q', { width: 190, height: 140 }]])
+  });
+  const spouses = layout.links.filter(link => link.kind === 'spouse');
+  const connector = layout.links.find(link => link.kind === 'connector');
+  assert.equal(spouses.length, 2);
+  assert(connector);
+  const cards = spouses.map(link => layout.cards.find(card => card.person === link.person));
+  const ordered = cards.toSorted((a, b) => a.x - b.x);
+  const ends = spouses.map(link => link.points[0]).toSorted((a, b) => a[0] - b[0]);
+  assert.deepEqual(ends, [
+    [ordered[0].x + ordered[0].width / 2, ordered[0].y],
+    [ordered[1].x - ordered[1].width / 2, ordered[1].y]
+  ]);
+  const midpoint = [(ends[0][0] + ends[1][0]) / 2, ends[0][1]];
+  assert.deepEqual(spouses.map(link => link.points.at(-1)), [midpoint, midpoint]);
+  assert.deepEqual(connector.points[0], midpoint);
+  const junction = layout.junctions[0];
+  assert.deepEqual(connector.points.at(-1), [junction.x, junction.y]);
+  assert.equal(connector.status, 'MARR');
+  assert.equal(layout.links.filter(link => link.kind === 'child').length, 1);
+});
+
+test('childless partners have a direct line without a dangling junction connection', async () => {
+  const input = data(['p', 'q'], [family('f', ['p', 'q'], [], { status: 'DIV' })]);
+  const layout = await layoutOverview(input, 'p', options());
+  const spouses = layout.links.filter(link => link.kind === 'spouse');
+  assert.equal(spouses.length, 2);
+  assert.deepEqual(spouses[0].points.at(-1), spouses[1].points.at(-1));
+  assert.equal(spouses[0].points[0][1], spouses[1].points[0][1]);
+  assert(spouses.every(link => link.status === 'DIV'));
+  assert.equal(layout.links.filter(link => link.kind === 'connector').length, 0);
+});
+
+test('obstructions and horizontal orientation retain original Graphviz routes', async () => {
+  const mocked = join(directory, 'partner-routing.mjs');
+  await build({
+    entryPoints: [fileURLToPath(new URL('../ClientSrc/tree-overview-layout.ts', import.meta.url))],
+    bundle: true, platform: 'node', format: 'esm', outfile: mocked,
+    plugins: [{
+      name: 'routing-fixture',
+      setup(builder) {
+        builder.onResolve({ filter: /^@viz-js\/viz$/ }, () => ({ path: 'viz', namespace: 'mock' }));
+        builder.onLoad({ filter: /.*/, namespace: 'mock' }, () => ({ contents: `
+          export async function instance() {
+            return { renderJSON: () => globalThis.overviewRoutingFixture };
+          }
+        ` }));
+      }
+    }]
+  });
+  const { layoutOverview: layout } = await import(pathToFileURL(mocked).href);
+  const input = data(['a', 'b', 'block', 'child'], [family('f', ['a', 'b'], ['child'])]);
+  const fixture = (blockX, blockY, partnerY = 500) => ({
+    bb: '0,0,700,600',
+    objects: [
+      { name: 'p0', pos: '100,500' }, { name: 'p1', pos: `500,${partnerY}` },
+      { name: 'p2', pos: `${blockX},${blockY}` }, { name: 'p3', pos: '300,150' },
+      { name: 'f0', pos: '300,300' }
+    ],
+    edges: [
+      { id: 'e0', _draw_: [{ op: 'b', points: [[100, 450], [300, 300]] }] },
+      { id: 'e1', _draw_: [{ op: 'b', points: [[500, partnerY - 50], [300, 300]] }] },
+      { id: 'e2', _draw_: [{ op: 'b', points: [[300, 300], [300, 200]] }] }
+    ]
+  });
+  try {
+    globalThis.overviewRoutingFixture = fixture(650, 500);
+    const direct = await layout(input, 'a', options());
+    assert.equal(direct.links.filter(link => link.kind === 'connector').length, 1);
+    const horizontal = await layout(input, 'a', options(true));
+    assert.equal(horizontal.links.filter(link => link.kind === 'connector').length, 0);
+    const restored = horizontal.links.map(link => ({
+      ...link, points: link.points.map(([x, y]) => [y, x])
+    }));
+    assert.deepEqual(restored[0].points, [[172, 150], [372, 300]]);
+    assert.deepEqual(restored.find(link => link.kind === 'child'),
+      direct.links.find(link => link.kind === 'child'));
+    for (const [blockX, blockY, partnerY] of [[300, 500, 500], [300, 400, 500], [650, 500, 400]]) {
+      globalThis.overviewRoutingFixture = fixture(blockX, blockY, partnerY);
+      const fallback = await layout(input, 'a', options());
+      assert.equal(fallback.links.filter(link => link.kind === 'connector').length, 0);
+      assert.deepEqual(fallback.links[0].points, [[172, 150], [372, 300]]);
+      assert.deepEqual(fallback.links.find(link => link.kind === 'child'),
+        direct.links.find(link => link.kind === 'child'));
+      assert.deepEqual(fallback.cards.filter(card => card.person === 'a' || card.person === 'child'),
+        direct.cards.filter(card => card.person === 'a' || card.person === 'child'));
+    }
+  } finally {
+    delete globalThis.overviewRoutingFixture;
+  }
 });
 
 test('cycles and conflicting ancestry preserve people and relationships and warn', async () => {

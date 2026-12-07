@@ -25,8 +25,10 @@ and Three.js (MIT).
     **Descendants**. Click a person to center the chart on them; Shift-click only shows details.
   - **Show all people** clears the selection and opens a temporary 2D overview including disconnected
     families and isolated people. Each person appears once in one continuous Graphviz/Viz.js graph,
-    with every generation in a single shared band. Each partnership has
-    its own junction with routed links to the children (married solid, divorced/separated dashed,
+    with every generation in a single shared band. In the vertical overview, partners on the same row
+    are connected horizontally when the line and its connection to their children avoid other cards;
+    otherwise their existing routed links are retained. The horizontal overview keeps its existing routes.
+    Each partnership has its own junction with routed links to the children (married solid, divorced/separated dashed,
     unmarried dotted, adopted children dashed). Generation lanes carry the same `G+n / G0 / G-n` labels
     as the 3D view. Unrelated families align their local Generation 0 with the shared Generation 0.
     Crowded generations expand the graph instead of wrapping branches or repeating parents;
