@@ -28,19 +28,25 @@
           "type": "BIRT",
           "value": null,
           "date": "17 OCT 1758",
-          "place": "Zuggers"
+          "place": "Zuggers",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "6 MAY 1842",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         },
         {
           "type": "OCCU",
           "value": "Ausnehmer",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -95,19 +101,25 @@
           "type": "BIRT",
           "value": null,
           "date": "1778",
-          "place": "Zuggers"
+          "place": "Zuggers",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "20 FEB 1854",
-          "place": "Zuggers 45"
+          "place": "Zuggers 45",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "OCCU",
           "value": "Totengr\u00E4ber in Zuggers und Kleinh\u00E4usler",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -142,13 +154,19 @@
           "type": "BIRT",
           "value": null,
           "date": "1 APR 1780",
-          "place": "Rottal"
+          "place": "Rottal",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "16 JAN 1856",
-          "place": "Zuggers 45"
+          "place": "Zuggers 45",
+          "cause": null,
+          "notes": [
+            "Aufnahme 91 - CZ Sterbebuch"
+          ]
         }
       ],
       "address": {
@@ -159,9 +177,7 @@
         "postalCode": null,
         "country": null
       },
-      "notes": [
-        "Aufnahme 91 - CZ Sterbebuch"
-      ],
+      "notes": [],
       "media": []
     },
     {
@@ -182,19 +198,25 @@
           "type": "OCCU",
           "value": "Schmied",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         },
         {
           "type": "BIRT",
           "value": null,
           "date": "27 AUG 1741",
-          "place": "Rottal"
+          "place": "Rottal",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "22 FEB 1785",
-          "place": "Rottal 10"
+          "place": "Rottal 10",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -224,13 +246,17 @@
           "type": "BIRT",
           "value": null,
           "date": "1743",
-          "place": "Neubistriz"
+          "place": "Neubistriz",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "16 MAR 1813",
-          "place": "Rottal 10"
+          "place": "Rottal 10",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -260,13 +286,17 @@
           "type": "BIRT",
           "value": null,
           "date": "31 JAN 1806",
-          "place": "Zuggers 33"
+          "place": "Zuggers 33",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "25 NOV 1872",
-          "place": "Zuggers 28"
+          "place": "Zuggers 28",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -299,13 +329,19 @@
           "type": "BIRT",
           "value": null,
           "date": "1 AUG 1816",
-          "place": "Tannenbruck 15"
+          "place": "Tannenbruck 15",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "30 OCT 1862",
-          "place": null
+          "place": null,
+          "cause": "Typhus",
+          "notes": [
+            "Aufnahme 86 - CZ Geburtsbuch"
+          ]
         }
       ],
       "address": {
@@ -314,10 +350,7 @@
         "postalCode": null,
         "country": null
       },
-      "notes": [
-        "Aufnahme 86 - CZ Geburtsbuch",
-        "Todesursache Typhus"
-      ],
+      "notes": [],
       "media": []
     },
     {
@@ -338,13 +371,17 @@
           "type": "OCCU",
           "value": "Bauer",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         },
         {
           "type": "BIRT",
           "value": null,
           "date": "7 JUN 1798",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -399,19 +436,25 @@
           "type": "BIRT",
           "value": null,
           "date": "7 APR 1854",
-          "place": "Zuggers 33"
+          "place": "Zuggers 33",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "OCCU",
           "value": "Tagl\u00F6hner und Totengr\u00E4ber",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "13 OCT 1917",
-          "place": "Zuggers 41"
+          "place": "Zuggers 41",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -444,19 +487,25 @@
           "type": "BIRT",
           "value": null,
           "date": "1 AUG 1857",
-          "place": "Schwarbach 33"
+          "place": "Schwarbach 33",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "OCCU",
           "value": "Dienstmagd Zuggers 33 (Georg Stoifl)",
           "date": null,
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "26 MAY 1947",
-          "place": "Haid"
+          "place": "Haid",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -488,7 +537,9 @@
           "type": "BIRT",
           "value": null,
           "date": "4 JUN 1878",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -518,13 +569,17 @@
           "type": "BIRT",
           "value": null,
           "date": "17 AUG 1881",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "17 AUG 1881",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -554,7 +609,9 @@
           "type": "BIRT",
           "value": null,
           "date": "19 MAY 1883",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -584,13 +641,17 @@
           "type": "BIRT",
           "value": null,
           "date": "26 DEC 1884",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "3 JAN 1885",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -620,13 +681,17 @@
           "type": "BIRT",
           "value": null,
           "date": "2 DEC 1885",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "2 JAN 1886",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -656,13 +721,17 @@
           "type": "BIRT",
           "value": null,
           "date": "18 NOV 1886",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "4 FEB 1887",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -692,13 +761,17 @@
           "type": "BIRT",
           "value": null,
           "date": "23 JAN 1888",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "11 JUL 1919",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -728,7 +801,9 @@
           "type": "BIRT",
           "value": null,
           "date": "21 JUN 1819",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -758,13 +833,17 @@
           "type": "BIRT",
           "value": null,
           "date": "16 JUN 1893",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "1961",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -794,7 +873,9 @@
           "type": "BIRT",
           "value": null,
           "date": "19 SEP 1895",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -824,13 +905,17 @@
           "type": "BIRT",
           "value": null,
           "date": "26 AUG 1897",
-          "place": "Zuggers 35"
+          "place": "Zuggers 35",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "11 MAR 1898",
-          "place": null
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -860,13 +945,17 @@
           "type": "BIRT",
           "value": null,
           "date": "18 FEB 1899",
-          "place": "Zuggers 41"
+          "place": "Zuggers 41",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "19 FEB 1946",
-          "place": "Haid 90"
+          "place": "Haid 90",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -898,13 +987,17 @@
           "type": "BIRT",
           "value": null,
           "date": "30 APR 1897",
-          "place": "Gundschachen 16"
+          "place": "Gundschachen 16",
+          "cause": null,
+          "notes": []
         },
         {
           "type": "DEAT",
           "value": null,
           "date": "31 JUL 1976",
-          "place": "Wien"
+          "place": "Wien",
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -916,6 +1009,296 @@
       "notes": [
         "Aufnahme 280 - CZ Geburtsbuch (Rapsach - Rottenschachen)"
       ],
+      "media": []
+    },
+    {
+      "id": "I26",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Theresia",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "15 DEC 1846",
+          "place": "Zuggers 18",
+          "cause": null,
+          "notes": [
+            "Aufnahme 40"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I27",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Katharina",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "15 DEC 1846",
+          "place": "Zuggers 18",
+          "cause": null,
+          "notes": [
+            "Aufnahme 40"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I28",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Barbara",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "24 NOV 1856",
+          "place": "Zuggers 23",
+          "cause": null,
+          "notes": [
+            "Aufnahme 158"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I29",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Maria",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "10 AUG 1885",
+          "place": null,
+          "cause": null,
+          "notes": [
+            "Aufnahme 241"
+          ]
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "20 FEB 1886",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [
+        "uneheliches Kind"
+      ],
+      "media": []
+    },
+    {
+      "id": "I30",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Juliana",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "21 MAY 1849",
+          "place": "Zuggers 18",
+          "cause": null,
+          "notes": [
+            "Aufnahme 75"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I31",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Leopoldina",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "U",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "15 NOV 1852",
+          "place": "Zuggers 33",
+          "cause": null,
+          "notes": [
+            "Aufnahme 112"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I32",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Anton",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "1 JUN 1859",
+          "place": "Zuggers 45",
+          "cause": null,
+          "notes": [
+            "Aufnahme 190"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I33",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Engelbert",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "24 OCT 1860",
+          "place": null,
+          "cause": null,
+          "notes": [
+            "Aufnahme 210"
+          ]
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "3 NOV 1860",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
       "media": []
     }
   ],
@@ -931,7 +1314,8 @@
           "type": "MARR",
           "typeDetail": null,
           "date": null,
-          "place": null
+          "place": null,
+          "notes": []
         }
       ],
       "childRefs": [
@@ -952,7 +1336,8 @@
           "type": "MARR",
           "typeDetail": null,
           "date": "23 FEB 1813",
-          "place": "Zuggers"
+          "place": "Zuggers",
+          "notes": []
         }
       ],
       "childRefs": [
@@ -973,7 +1358,8 @@
           "type": "MARR",
           "typeDetail": null,
           "date": "4 OCT 1744",
-          "place": "Neubistriz (Nova Bistrice)"
+          "place": "Neubistriz (Nova Bistrice)",
+          "notes": []
         }
       ],
       "childRefs": [
@@ -994,12 +1380,41 @@
           "type": "MARR",
           "typeDetail": null,
           "date": "30 MAY 1843",
-          "place": "Beinh\u00F6fen"
+          "place": "Beinh\u00F6fen",
+          "notes": []
         }
       ],
       "childRefs": [
         {
           "personId": "I11",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I26",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I27",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I28",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I30",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I31",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I32",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I33",
           "pedigree": "BIRTH"
         }
       ]
@@ -1015,7 +1430,8 @@
           "type": "MARR",
           "typeDetail": null,
           "date": null,
-          "place": null
+          "place": null,
+          "notes": []
         }
       ],
       "childRefs": [
@@ -1036,7 +1452,8 @@
           "type": "MARR",
           "typeDetail": null,
           "date": "13 JUL 1880",
-          "place": "Zuggers"
+          "place": "Zuggers",
+          "notes": []
         }
       ],
       "childRefs": [
@@ -1101,10 +1518,24 @@
           "type": "MARR",
           "typeDetail": null,
           "date": "24 MAY 1924",
-          "place": "Zuggers"
+          "place": "Zuggers",
+          "notes": []
         }
       ],
       "childRefs": []
+    },
+    {
+      "id": "F8",
+      "partnerIds": [
+        "I28"
+      ],
+      "events": [],
+      "childRefs": [
+        {
+          "personId": "I29",
+          "pedigree": "BIRTH"
+        }
+      ]
     }
   ]
 }
