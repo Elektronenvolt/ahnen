@@ -37,7 +37,11 @@ function makeNode(id: string, person: string, generation: number) {
   })), { id });
 }
 
-/** One Topola card per placed person (ghost cards repeat a person next to a partner). */
+function visibleCards(layout: OverviewLayout): OverviewCard[] {
+  return layout.cards.filter(card => !card.ghost);
+}
+
+/** One Topola card per person; ghost placements remain routing anchors only. */
 export function overviewNodes(
   data: JsonGedcomData, rootId: string | null, renderer: Renderer, horizontal: boolean, aspect = 16 / 9
 ): { nodes: OverviewNode[]; layout: OverviewLayout } {
@@ -48,7 +52,7 @@ export function overviewNodes(
     cardHeight: Math.max(0, ...probes.map(node => node.data.height ?? 0)),
     horizontal, aspect
   });
-  const nodes = layout.cards.map(card =>
+  const nodes = visibleCards(layout).map(card =>
     Object.assign(makeNode(card.id, card.person, card.generation), { x: card.x, y: card.y }));
   renderer.updateNodes(nodes);
   return { nodes, layout };
@@ -121,7 +125,7 @@ export function renderOverview(
   const width = Math.max(0, ...nodes.map(node => node.data.width ?? 0));
   const height = Math.max(0, ...nodes.map(node => node.data.height ?? 0));
   const chips = group.append('g').attr('class', 'overview-layer overview-chips')
-    .selectAll<SVGGElement, OverviewCard>('g').data(layout.cards).join('g')
+    .selectAll<SVGGElement, OverviewCard>('g').data(visibleCards(layout)).join('g')
     .attr('class', card => `overview-chip ${sexKind(people.get(card.person)?.sex)}${card.ghost ? ' ghost' : ''}`)
     .attr('transform', card => `translate(${card.x - width / 2},${card.y - height / 2})`);
   chips.append('rect').attr('width', width).attr('height', height).attr('rx', 8);
@@ -165,7 +169,7 @@ export function renderOverview(
 
   lastModel = {
     bounds: layout.bounds,
-    rects: layout.cards.map(card => ({
+    rects: visibleCards(layout).map(card => ({
       x: card.x - width / 2, y: card.y - height / 2, width, height,
       kind: card.ghost ? 'ghost' : sexKind(people.get(card.person)?.sex)
     }))

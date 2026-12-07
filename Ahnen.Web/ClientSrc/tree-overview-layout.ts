@@ -170,7 +170,51 @@ export function layoutOverview(
     }
   for (const list of familiesOf.values()) list.sort(chronological);
 
-  const rank = (id: string) => base.positions.get(id)?.generation ?? 0;
+  const generationEdges = new Map<string, { person: string; delta: number }[]>(
+    [...people.keys()].map(id => [id, []])
+  );
+  const connect = (from: string, to: string, delta: number) =>
+    generationEdges.get(from)!.push({ person: to, delta });
+  for (const family of families) {
+    const partners = partnersOf(family);
+    for (let i = 0; i < partners.length; i++)
+      for (let j = i + 1; j < partners.length; j++) {
+        connect(partners[i], partners[j], 0);
+        connect(partners[j], partners[i], 0);
+      }
+    for (const parent of partners)
+      for (const child of family.children) {
+        connect(parent, child, 1);
+        connect(child, parent, -1);
+      }
+  }
+  const generations = new Map<string, number>();
+  let conflictingGenerations = false;
+  const startIds = [
+    ...(base.rootId ? [base.rootId] : []),
+    ...[...people.keys()].filter(id => id !== base.rootId).sort()
+  ];
+  for (const start of startIds) {
+    if (generations.has(start)) continue;
+    generations.set(start, 0);
+    const queue = [start];
+    for (let i = 0; i < queue.length; i++) {
+      const current = queue[i];
+      const currentGeneration = generations.get(current)!;
+      for (const edge of generationEdges.get(current) ?? []) {
+        const nextGeneration = currentGeneration + edge.delta;
+        if (generations.has(edge.person)) {
+          if (generations.get(edge.person) !== nextGeneration) conflictingGenerations = true;
+        } else {
+          generations.set(edge.person, nextGeneration);
+          queue.push(edge.person);
+        }
+      }
+    }
+  }
+  warnings.delete('conflicting-levels');
+  if (conflictingGenerations) warnings.add('conflicting-levels');
+  const rank = (id: string) => generations.get(id) ?? 0;
   const placed = new Set<string>();
   const claimed = new Set<string>();
   let ghostCount = 0;

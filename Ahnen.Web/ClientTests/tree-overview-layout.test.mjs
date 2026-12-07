@@ -110,6 +110,22 @@ test('200-person tree: parents sit above their children and each marriage has a 
   assert.equal(stubs.length, sample.fams.reduce((sum, fam) => sum + fam.children.length, 0));
 });
 
+test('Rosa Zimmel is one generation below both parent lanes', () => {
+  const layout = layoutOverview(sample, 'I1', options(false));
+  const parents = sample.fams.find(family => family.children.includes('I8'));
+  const rosa = layout.cards.find(card => card.person === 'I8' && !card.ghost);
+  assert(rosa);
+  assert(parents);
+  assert.equal(rosa.generation, 2);
+  for (const parent of [parents.husb, parents.wife].filter(Boolean)) {
+    const parentCard = layout.cards.find(card => card.person === parent && !card.ghost);
+    assert(parentCard);
+    assert.equal(parentCard.generation, 1);
+    assert.equal(rosa.generation - parentCard.generation, 1);
+  }
+  assert.equal(layout.warnings.has('conflicting-levels'), false);
+});
+
 test('layout is deterministic', () => {
   const a = layoutOverview(sample, 'I1', options());
   const b = layoutOverview(sample, 'I1', options());

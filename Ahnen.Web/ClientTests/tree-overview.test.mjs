@@ -70,6 +70,21 @@ for (const horizontal of [false, true]) {
   });
 }
 
+test('overview renders each person once and preserves cross-branch relationship links', () => {
+  const input = data(['a', 'b', 'a1', 'b1', 'k'], [
+    family('f1', ['a'], ['a1']),
+    family('f2', ['b'], ['b1']),
+    family('f3', ['a1', 'b1'], ['k'])
+  ]);
+  const { nodes, layout } = overviewNodes(input, 'a', renderer, false);
+  const displayedPeople = nodes.map(node => node.data.indi.id);
+  assert.equal(displayedPeople.length, input.indis.length);
+  assert.equal(new Set(displayedPeople).size, input.indis.length);
+  assert.deepEqual(displayedPeople.sort(), input.indis.map(person => person.id).sort());
+  assert(layout.cards.some(card => card.ghost), 'layout retains ghost anchors for routing');
+  assert(layout.links.some(link => link.kind === 'ghost'), 'cross-branch relationship remains connected');
+});
+
 test('overview does not mutate data or depend on a selected person', () => {
   const original = structuredClone(ordinary);
   const first = overviewNodes(ordinary, 'parent', renderer, false);
