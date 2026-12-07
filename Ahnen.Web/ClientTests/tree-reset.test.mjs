@@ -81,8 +81,14 @@ const mocks = {
     export function applyDetailLevel(_, scale) { globalThis.treeHarness.detailScales.push(scale); }
     export function markSelected() {}
     export function overviewModel() { return { bounds: { x: -20, y: -10, width: 100, height: 100 }, rects: [] }; }
-    export function renderOverview(data, root, renderer, horizontal, extra) {
-      globalThis.treeHarness.overviews.push({ data, root, horizontal, scale: extra.scale });
+    export async function renderOverview(data, root, renderer, horizontal, extra) {
+      const h = globalThis.treeHarness;
+      h.overviews.push({ data, root, horizontal, scale: extra.scale });
+      if (h.layoutPending) await h.layoutPending;
+      if (!extra.isCurrent()) return null;
+      if (h.layoutError) throw new Error('Layout initialization failed');
+      h.overviewDraws.push(data);
+      extra.onWarnings(new Set(h.warnings ?? []));
       return { size: [2000, 1000], animationPromise: Promise.resolve() };
     }
   `,
@@ -114,13 +120,15 @@ const preferences = { chartType: 'descendants', horizontal: true, colors: 'gener
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
 async function initialize() {
+  globalThis.document ??= { getElementById: () => null };
   tree.destroy();
   const h = globalThis.treeHarness = {
     renders: [], overviews: [], transforms: [], clears: 0, focus3d: [], calls: [], timers: [],
-    attributes: [], minimapViews: [], detailScales: [],
+    attributes: [], minimapViews: [], detailScales: [], overviewDraws: [],
     matrix: { e: 42, f: -10, a: 0.2 }, saved: null
   };
-  globalThis.document = { getElementById: () => ({ innerHTML: '' }) };
+  h.status = { hidden: true, textContent: '', dataset: { loading: 'Arranging', error: 'Could not draw', cycle: 'Cycle', conflict: 'Conflict' } };
+  globalThis.document = { getElementById: id => id === 'familyChartStatus' ? h.status : { innerHTML: '' } };
   globalThis.localStorage = {
     getItem: () => JSON.stringify(preferences),
     setItem: (_, value) => { h.saved = JSON.parse(value); }
@@ -256,4 +264,101 @@ test('reset in 3D clears selection without camera focus and resets the hidden 2D
   await tree.refresh2d();
   assert.equal(h.renders.at(-1).args.startIndi, 'child');
   assert.deepEqual(h.transforms, []);
+});
+
+test('a pending overview cannot overwrite a newer focused chart', async () => {
+  const { h } = await initialize();
+  let finish;
+  h.layoutPending = new Promise(resolve => { finish = resolve; });
+  const pending = tree.resetSelection('root');
+  tree.setMain('child');
+  finish();
+  await pending;
+  await settle();
+  assert.equal(h.overviewDraws.length, 0);
+  assert.equal(h.renders.at(-1).args.startIndi, 'child');
+  assert.equal(h.status.hidden, true);
+});
+
+test('only the newest pending data update draws an overview', async () => {
+  const { h } = await initialize();
+  let finish;
+  h.layoutPending = new Promise(resolve => { finish = resolve; });
+  const pending = tree.resetSelection('root');
+  tree.updateData({ ...data, indis: [...data.indis, { id: 'new' }] }, 'root');
+  finish();
+  await pending;
+  await settle();
+  assert.equal(h.overviewDraws.length, 1);
+  assert.equal(h.overviewDraws[0].indis.length, 4);
+});
+
+test('switching to 3D invalidates an in-flight overview before drawing', async () => {
+  const { h } = await initialize();
+  let finish;
+  h.layoutPending = new Promise(resolve => { finish = resolve; });
+  const pending = tree.resetSelection('root');
+  tree.setViewMode('3d');
+  finish();
+  await pending;
+  assert.equal(h.overviewDraws.length, 0);
+});
+
+test('overview initialization errors are logged and visibly reported without an empty success chart', async () => {
+  const { h } = await initialize();
+  h.layoutError = true;
+  const original = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args);
+  try {
+    await tree.resetSelection('root');
+    assert.equal(h.overviewDraws.length, 0);
+    assert.equal(h.status.textContent, 'Could not draw');
+    assert.equal(h.status.hidden, false);
+    assert.equal(errors.length, 1);
+  } finally {
+    console.error = original;
+  }
+});
+
+test('empty data and destruction invalidate a pending overview', async () => {
+  for (const action of [() => tree.updateData({ indis: [], fams: [] }, null), () => tree.destroy()]) {
+    const { h } = await initialize();
+    let finish;
+    h.layoutPending = new Promise(resolve => { finish = resolve; });
+    const pending = tree.resetSelection('root');
+    action();
+    finish();
+    await pending;
+    assert.equal(h.overviewDraws.length, 0);
+    assert.equal(h.status.hidden, true);
+  }
+});
+
+test('a later reset or settings change supersedes a pending overview', async () => {
+  for (const action of [
+    () => tree.resetSelection('child'),
+    () => tree.setOptions({ ...preferences, horizontal: false })
+  ]) {
+    const { h } = await initialize();
+    let finish;
+    h.layoutPending = new Promise(resolve => { finish = resolve; });
+    const pending = tree.resetSelection('root');
+    action();
+    finish();
+    await pending;
+    await settle();
+    assert.equal(h.overviewDraws.length, 1);
+    assert.equal(h.status.hidden, true);
+  }
+});
+
+test('genealogy warnings remain visible after a successful overview render', async () => {
+  for (const [warning, expected] of [['cycle', 'Cycle'], ['conflicting-levels', 'Conflict']]) {
+    const { h } = await initialize();
+    h.warnings = [warning];
+    await tree.resetSelection('root');
+    assert.equal(h.status.textContent, expected);
+    assert.equal(h.status.hidden, false);
+  }
 });

@@ -155,26 +155,46 @@ function buildHandle(): void {
 }
 
 /** Renders the chart; resolves once animations have finished. */
-async function render(): Promise<void> {
-  if (!handle || !chartSvgEl || !json) return;
+async function render(): Promise<boolean> {
+  if (!handle || !chartSvgEl || !json) return false;
   // Text measurements in a hidden SVG are zero; render after 2D is visible.
-  if (viewMode === '3d') return;
+  if (viewMode === '3d') return false;
   focusId = resolveFocus(focusId);
-  if (!focusId) return;
+  if (!focusId) return false;
   const token = ++renderToken;
-  const info = overview
-    ? renderOverview(json, rootId, new DetailedRenderer({
-      data: new JsonDataProvider(json), colors: COLORS[options.colors],
-      horizontal: options.horizontal, locale, animate: false, indiCallback: onIndiClick
-    }), options.horizontal, {
-      aspect: viewportAspect(), selectedId: overviewSelected, scale: currentTransform().k * CONTENT_SCALE, onClick: onIndiClick
-    })
-    : renderPersonChart(handle, json, focusId);
-  chartSize = [info.size[0] * CONTENT_SCALE, info.size[1] * CONTENT_SCALE];
-  await info.animationPromise.catch(() => undefined);
-  if (token !== renderToken) return;
-  decorateChart();
-  syncMinimap();
+  try {
+    showOverviewStatus(overview ? 'loading' : null);
+    const info = overview
+      ? await renderOverview(json, rootId, new DetailedRenderer({
+        data: new JsonDataProvider(json), colors: COLORS[options.colors],
+        horizontal: options.horizontal, locale, animate: false, indiCallback: onIndiClick
+      }), options.horizontal, {
+        selectedId: overviewSelected, scale: currentTransform().k * CONTENT_SCALE, onClick: onIndiClick,
+        isCurrent: () => token === renderToken && viewMode === '2d' && overview,
+        onWarnings: warnings => showOverviewStatus(warnings.has('cycle') ? 'cycle'
+          : warnings.has('conflicting-levels') ? 'conflict' : null)
+      })
+      : renderPersonChart(handle, json, focusId);
+    if (!info || token !== renderToken) return false;
+    chartSize = [info.size[0] * CONTENT_SCALE, info.size[1] * CONTENT_SCALE];
+    await info.animationPromise;
+    if (token !== renderToken) return false;
+    decorateChart();
+    syncMinimap();
+    return true;
+  } catch (error) {
+    if (token !== renderToken) return false;
+    console.error('The 2D family-tree view could not be rendered.', error);
+    showOverviewStatus('error');
+    return false;
+  }
+}
+
+function showOverviewStatus(message: 'loading' | 'cycle' | 'conflict' | 'error' | null): void {
+  const status = document.getElementById('familyChartStatus');
+  if (!status) return;
+  status.textContent = message ? status.dataset[message] ?? '' : '';
+  status.hidden = !message;
 }
 
 function renderPersonChart(chart: ChartHandle, data: JsonGedcomData, startIndi: string) {
@@ -198,11 +218,6 @@ function decorateChart(): void {
 function viewport(): { w: number; h: number } {
   const rect = outerSvg!.node()!.getBoundingClientRect();
   return { w: rect.width, h: rect.height };
-}
-
-function viewportAspect(): number {
-  const { w, h } = viewport();
-  return w > 0 && h > 0 ? w / h : 16 / 9;
 }
 
 /** Keeps the minimap in step with the overview and the visible area. */
@@ -306,8 +321,8 @@ function focus(personId: string): void {
   focusId = resolveFocus(personId);
   const pending = render();
   const token = renderToken;
-  void pending.then(() => {
-    if (token !== renderToken || viewMode !== '2d') return;
+  void pending.then(rendered => {
+    if (!rendered || token !== renderToken || viewMode !== '2d') return;
     userAdjusted = wasOverview;
     if (focusId) centerOn(focusId, wasOverview ? currentTransform().k : Math.max(currentTransform().k, MIN_AUTO_SCALE));
   });
@@ -359,8 +374,8 @@ export function init(
   buildHandle();
   const pendingRender = render();
   const initialToken = renderToken;
-  void pendingRender.then(() => {
-    if (initialToken === renderToken) autoView(0);
+  void pendingRender.then(rendered => {
+    if (rendered && initialToken === renderToken) autoView(0);
   });
 
   // Keep the tree fully visible whenever the container changes size (window resize, detail panel, …).
@@ -378,11 +393,16 @@ export function init(
 
 /** Replaces the data (after edits) while keeping the current viewport. */
 export function updateData(data: JsonGedcomData, mainId: string | null): void {
-  if (!handle || data.indis.length === 0) return;
+  if (!handle) return;
+  renderToken++;
   json = prepare(data);
   rootId = mainId;
   handle.setData(json);
   focusId = resolveFocus(focusId ?? mainId);
+  if (!focusId) {
+    clearChart();
+    return;
+  }
   void render();
 }
 
@@ -397,8 +417,8 @@ export function setOptions(next: TreeOptions): TreeOptions {
   buildHandle();
   const pending = render();
   const token = renderToken;
-  void pending.then(() => {
-    if (token === renderToken && !overview && viewMode === '2d') autoView(0);
+  void pending.then(rendered => {
+    if (rendered && token === renderToken && !overview && viewMode === '2d') autoView(0);
   });
   return options;
 }
@@ -410,6 +430,8 @@ export function setMain(personId: string): void {
 }
 
 function clearChart(): void {
+  showOverviewStatus(null);
+  chartSize = [0, 0];
   if (!chartSvgEl) return;
   chartSvgEl.classList?.remove('overview-mode', 'lod-chip', 'lod-tile');
   minimap?.setModel(null);
@@ -448,6 +470,8 @@ export function zoomBy(dir: number, mode = viewMode): void {
 }
 
 export function setViewMode(mode: '2d' | '3d'): void {
+  renderToken++;
+  showOverviewStatus(null);
   viewMode = mode;
   options.viewMode = mode;
   saveOptions();
@@ -461,6 +485,7 @@ export async function refresh2d(): Promise<void> {
 export { clearSelection3d, destroy3d, fit3d, focus3d, init3d, update3d };
 
 export function destroy(): void {
+  showOverviewStatus(null);
   destroy3d();
   minimap?.destroy();
   minimap = null;

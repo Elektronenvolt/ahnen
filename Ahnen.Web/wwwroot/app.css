@@ -154,8 +154,8 @@ h1, h2, h3, h4 { margin: 0 0 .5rem; font-weight: 650; }
 .tree-chart-3d { flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #f1f5f9; }
 .tree-chart-3d canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .tree-chart-3d canvas:active { cursor: grabbing; }
-.tree3d-overlays { position: absolute; inset: 0; pointer-events: none; }
-.tree3d-overlays[hidden] { display: none; }
+.tree3d-overlays, .tree2d-overlays { position: absolute; inset: 0; pointer-events: none; }
+.tree3d-overlays[hidden], .tree2d-overlays[hidden] { display: none; }
 .tree3d-status {
     position: absolute; top: .8rem; right: .8rem; z-index: 2; max-width: min(30rem, calc(100% - 1.6rem));
     padding: .7rem .9rem; border: 1px solid var(--border);
@@ -178,7 +178,7 @@ h1, h2, h3, h4 { margin: 0 0 .5rem; font-weight: 650; }
 .tree3d-summary { top: .8rem; }
 .tree3d-summary div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree3d-legend strong, .tree3d-summary strong { display: block; }
-.with-panel .tree3d-overlays { right: 340px; }
+.with-panel .tree3d-overlays, .with-panel .tree2d-overlays { right: 340px; }
 .view-modes { flex: 0 0 auto; }
 
 /* Topola chart theming: dark-grey connectors, softer boxes, app colours by sex */
@@ -202,24 +202,20 @@ h1, h2, h3, h4 { margin: 0 0 .5rem; font-weight: 650; }
 .tree-chart .overview-link.status-NONE.kind-spouse, .tree-chart .overview-link.status-ENGA.kind-spouse {
     stroke-dasharray: 2 5; stroke-linecap: round; }
 .tree-chart .overview-link.adopted { stroke-dasharray: 6 4; }
-.tree-chart .overview-link.kind-ghost { stroke: #94a3b8; stroke-width: 1.5px; stroke-dasharray: 2 6; opacity: .45; }
 .tree-chart .overview-junction { fill: #4b5563; stroke: #fff; stroke-width: 1.5px; }
 .tree-chart .overview-junction.status-DIV, .tree-chart .overview-junction.status-SEP { fill: #b45309; }
-.tree-chart .overview-junction.continued { fill: #fff; stroke: #4b5563; stroke-width: 2px; }
-.tree-chart g.node.ghost { opacity: .55; }
 .tree-chart g.node.selected rect, .tree-chart g.overview-chip.selected rect { stroke: #2563eb; stroke-width: 4px; }
 .tree-chart g.node.root rect, .tree-chart g.overview-chip.root rect { stroke-width: 3px; stroke: #1d4ed8; }
 .tree-chart .focusing g.node, .tree-chart .focusing g.overview-chip, .tree-chart .focusing .overview-link,
 .tree-chart .focusing .overview-junction { opacity: .18; }
 .tree-chart .focusing g.node.related, .tree-chart .focusing g.overview-chip.related,
-.tree-chart .focusing .overview-link.related { opacity: 1; }
+.tree-chart .focusing .overview-link.related, .tree-chart .focusing .overview-junction.related { opacity: 1; }
 .tree-chart .focusing .overview-link.related { stroke: #2563eb; }
 
 .overview-chip { display: none; cursor: pointer; }
 .overview-chip rect { stroke: #4b5563; stroke-width: 2px; fill: #e5e7eb; }
 .overview-chip.male rect { fill: var(--male); }
 .overview-chip.female rect { fill: var(--female); }
-.overview-chip.ghost { opacity: .55; }
 .overview-chip text { text-anchor: middle; pointer-events: none; fill: #111827; }
 .overview-chip .chip-given, .overview-chip .chip-surname { font: 700 24px system-ui, sans-serif; }
 .overview-chip .chip-years { font: 18px system-ui, sans-serif; fill: #4b5563; }
@@ -241,7 +237,6 @@ h1, h2, h3, h4 { margin: 0 0 .5rem; font-weight: 650; }
 .minimap-card { fill: #94a3b8; }
 .minimap-card.male { fill: var(--male-strong); }
 .minimap-card.female { fill: var(--female-strong); }
-.minimap-card.ghost { opacity: .4; }
 .minimap-view { fill: rgba(37, 99, 235, .12); stroke: #2563eb; stroke-width: 1.5px; }
 
 .chart-types { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -505,7 +500,7 @@ h1, h2, h3, h4 { margin: 0 0 .5rem; font-weight: 650; }
     .edit-page { flex-direction: column; }
     .person-list-panel { width: 100%; max-height: 40vh; border-right: none; border-bottom: 1px solid var(--border); }
     .detail-panel { position: absolute; right: 0; top: 0; bottom: 0; box-shadow: var(--shadow); }
-    .with-panel .tree3d-overlays { right: 0; }
+    .with-panel .tree3d-overlays, .with-panel .tree2d-overlays { right: 0; }
     .with-panel .tree3d-legend, .with-panel .tree3d-summary { display: none; }
     .tree-search-wrap { flex: 1; min-width: min(200px, 100%); }
     .tree-search { min-width: 0; }

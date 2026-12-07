@@ -19,6 +19,8 @@
   <data name="Tree_Fit" xml:space="preserve"><value>Einpassen</value></data>
   <data name="Tree_ShowAll" xml:space="preserve"><value>Alle Personen anzeigen</value></data>
   <data name="Tree_AllPeople" xml:space="preserve"><value>Alle Personen</value></data>
+  <data name="Tree_OverviewLoading" xml:space="preserve"><value>Der Familiengraph wird angeordnet...</value></data>
+  <data name="Tree_OverviewError" xml:space="preserve"><value>Der 2D-Graph konnte nicht gezeichnet werden. Erneut alle Personen anzeigen oder eine Person für die Einzelansicht auswählen.</value></data>
   <data name="Tree_SetRoot" xml:space="preserve"><value>Als Wurzel festlegen</value></data>
   <data name="Tree_FindPerson" xml:space="preserve"><value>Person suchen…</value></data>
   <data name="Tree_NoMatches" xml:space="preserve"><value>Keine passenden Personen.</value></data>
