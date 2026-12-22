@@ -2128,6 +2128,494 @@
         }
       ],
       "sex": "M",
+      "events": [
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": null,
+          "place": null,
+          "cause": "Selbstmord mit Gas mit ca. 16 Jahren",
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I59",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Eva Maria",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "11 APR 1950",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "23 APR 2026",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [
+          "Fischastra\u00DFe 27"
+        ],
+        "city": "Mitterndorf an der Fischa",
+        "postalCode": "2441",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I60",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Karl",
+          "surname": "Knapp",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": "Heidenreichstein",
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I61",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Michael",
+          "surname": "Haniger",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I62",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Nathalie",
+          "surname": "Haniger",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I63",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Marco",
+          "surname": "Haniger",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I64",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Julia",
+          "surname": "Haniger",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I65",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Dorian",
+          "surname": "Haniger",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I66",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Leticia",
+          "surname": "",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "U",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I67",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Rudolf",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "2 AUG 1955",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "2024",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I68",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Roman",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I69",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Denise",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I70",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "unbekannt1",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I71",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "unbekannt2",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I72",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Andreas",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "16 APR 1963",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [
+        "Eine Tochter und eine Lebensgef\u00E4hrtin"
+      ],
+      "media": []
+    },
+    {
+      "id": "I73",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Martina",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "19 NOV 1974",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I74",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Christian",
+          "surname": "Karpf",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "OCCU",
+          "value": "Braumeister",
+          "date": null,
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I75",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Manuel",
+          "surname": "Karpf",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I76",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Sarah",
+          "surname": "Karpf",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
       "events": [],
       "address": {
         "lines": [],
@@ -2631,6 +3119,169 @@
       "childRefs": [
         {
           "personId": "I58",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I59",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I67",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I72",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I73",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "partnerIds": [
+        "I59",
+        "I60"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        },
+        {
+          "type": "DIV",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        }
+      ],
+      "childRefs": []
+    },
+    {
+      "id": "F21",
+      "partnerIds": [
+        "I59",
+        "I61"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": [
+            "geschieden seit 2019"
+          ]
+        },
+        {
+          "type": "DIV",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I62",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I63",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "partnerIds": [
+        "I62"
+      ],
+      "events": [],
+      "childRefs": [
+        {
+          "personId": "I64",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I65",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "partnerIds": [
+        "I63"
+      ],
+      "events": [],
+      "childRefs": [
+        {
+          "personId": "I66",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "partnerIds": [
+        "I67"
+      ],
+      "events": [],
+      "childRefs": [
+        {
+          "personId": "I68",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I69",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I70",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I71",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "partnerIds": [
+        "I73",
+        "I74"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        },
+        {
+          "type": "DIV",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I75",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I76",
           "pedigree": "BIRTH"
         }
       ]
