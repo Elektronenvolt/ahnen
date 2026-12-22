@@ -1614,9 +1614,11 @@
         }
       ],
       "address": {
-        "lines": [],
-        "city": null,
-        "postalCode": null,
+        "lines": [
+          "Jeneweingasse 21"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
         "country": null
       },
       "notes": [],
@@ -1773,6 +1775,360 @@
           "notes": []
         }
       ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I48",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Gottfried",
+          "surname": "Thoma",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
+      "address": {
+        "lines": [
+          "Jeneweingasse 21"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I49",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Rudolf",
+          "surname": "Thoma",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "16 APR 1947",
+          "place": "Haid 90",
+          "cause": null,
+          "notes": [
+            "Tod nach Azrtbesuch als Kleinkind"
+          ]
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I50",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Johann",
+          "surname": "Thomas",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "1922",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "10 MAR 1989",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [
+        "Bruder von Gottfried Thoma"
+      ],
+      "media": []
+    },
+    {
+      "id": "I51",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Maria",
+          "surname": "Thoma",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "2 JUL 1946",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [
+          "Jeneweingasse 21"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I52",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Anton",
+          "surname": "Zaversnik",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "1937",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "16 SEP 1994",
+          "place": null,
+          "cause": "Alkohol",
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [
+          "Jeneweingasse 21"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I53",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Manuela",
+          "surname": "Zaversnik",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I54",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Andreas",
+          "surname": "Zaversnik",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "OCCU",
+          "value": "Postbeamter",
+          "date": null,
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [
+          "Michtnergasse 11"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I55",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Sabine",
+          "surname": "",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I56",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Christa",
+          "surname": "Weber",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "OCCU",
+          "value": "Postbeamte",
+          "date": null,
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [
+          "Michtnergasse 11"
+        ],
+        "city": "Wien",
+        "postalCode": "1210",
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I57",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Charlotte",
+          "surname": "Allram",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "13 MAY 1931",
+          "place": "Amaliendorf",
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "10 FEB 2020",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I58",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Hermann",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [],
       "address": {
         "lines": [],
         "city": null,
@@ -2140,6 +2496,141 @@
       "childRefs": [
         {
           "personId": "I40",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "partnerIds": [
+        "I43",
+        "I48"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": "1949",
+          "place": "Heidenreichstein",
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I49",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "partnerIds": [
+        "I44",
+        "I50"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": "1949",
+          "place": "Heidenreichstein",
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I51",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "partnerIds": [
+        "I51",
+        "I52"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I53",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I54",
+          "pedigree": "BIRTH"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "partnerIds": [
+        "I54",
+        "I55"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        },
+        {
+          "type": "DIV",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": []
+        }
+      ],
+      "childRefs": []
+    },
+    {
+      "id": "F18",
+      "partnerIds": [
+        "I54",
+        "I56"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": null,
+          "place": null,
+          "notes": [
+            "2. Ehe"
+          ]
+        }
+      ],
+      "childRefs": []
+    },
+    {
+      "id": "F19",
+      "partnerIds": [
+        "I45",
+        "I57"
+      ],
+      "events": [
+        {
+          "type": "MARR",
+          "typeDetail": null,
+          "date": "1953",
+          "place": "Maria Drei Eichen",
+          "notes": []
+        }
+      ],
+      "childRefs": [
+        {
+          "personId": "I58",
           "pedigree": "BIRTH"
         }
       ]
