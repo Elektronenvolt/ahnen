@@ -956,6 +956,14 @@
           "place": "Haid 90",
           "cause": null,
           "notes": []
+        },
+        {
+          "type": "OCCU",
+          "value": "Tagel\u00F6hner, Hilfsarbeiter, Schwingenflechter, Wartung des Windrades in Zuggers f\u00FCr die Wasserversorgung",
+          "date": null,
+          "place": null,
+          "cause": null,
+          "notes": []
         }
       ],
       "address": {
@@ -965,7 +973,7 @@
         "country": null
       },
       "notes": [
-        "Mein Urgro\u00DFvater"
+        "Mein Urgro\u00DFvater, 1945 Flucht aus Zuggers nach \u00D6sterreich, wohnhaft Haid 90."
       ],
       "media": []
     },
@@ -1573,6 +1581,206 @@
       },
       "notes": [],
       "media": []
+    },
+    {
+      "id": "I43",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Theresia",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "28 SEP 1923",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "14 JUN 2013",
+          "place": "Wien",
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I44",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Angela",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "21 APR 1925",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "8 JUN 2005",
+          "place": "Wien",
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I45",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Hermann",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "31 MAR 1929",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "14 SEP 2007",
+          "place": "Wien",
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I46",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Otto",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "M",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "9 MAR 1930",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "29 MAY 2010",
+          "place": "Waidhofen",
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
+    },
+    {
+      "id": "I47",
+      "names": [
+        {
+          "type": "BIRTH",
+          "given": "Hermine",
+          "surname": "Stoifl",
+          "prefix": null,
+          "suffix": null,
+          "nickname": null
+        }
+      ],
+      "sex": "F",
+      "events": [
+        {
+          "type": "BIRT",
+          "value": null,
+          "date": "17 DEC 1931",
+          "place": null,
+          "cause": null,
+          "notes": []
+        },
+        {
+          "type": "DEAT",
+          "value": null,
+          "date": "11 JAN 2012",
+          "place": null,
+          "cause": null,
+          "notes": []
+        }
+      ],
+      "address": {
+        "lines": [],
+        "city": null,
+        "postalCode": null,
+        "country": null
+      },
+      "notes": [],
+      "media": []
     }
   ],
   "families": [
@@ -1795,7 +2003,28 @@
           "notes": []
         }
       ],
-      "childRefs": []
+      "childRefs": [
+        {
+          "personId": "I43",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I44",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I45",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I46",
+          "pedigree": "BIRTH"
+        },
+        {
+          "personId": "I47",
+          "pedigree": "BIRTH"
+        }
+      ]
     },
     {
       "id": "F8",
