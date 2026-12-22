@@ -63,6 +63,10 @@ function truncate(text: string, length: number): string {
   return text.length > length ? `${text.slice(0, length - 1)}…` : text;
 }
 
+function compactBirthYear(person?: OverviewIndi): string {
+  return person?.birthYear == null ? '' : `* ${person.birthYear}`;
+}
+
 /** Switches between cards, chips and tiles; cheap enough to call on every zoom event. */
 export function applyDetailLevel(element: Element | null | undefined, scale: number): void {
   const list = element?.classList;
@@ -133,7 +137,7 @@ export async function renderOverview(
     const element = select(this);
     const given = person?.firstName ?? '';
     const surname = person?.lastName ?? '';
-    const years = `${person?.birthYear ?? ''}${person?.deceased ? ' †' : ''}`.trim();
+    const years = compactBirthYear(person);
     element.append('text').attr('class', 'tile-initial').attr('x', width / 2).attr('y', height * 0.68)
       .style('font-size', `${Math.min(72, height * 0.68)}px`)
       .text((given || surname || '?').slice(0, 1));

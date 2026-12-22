@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -9,11 +9,25 @@ import { buildSync } from 'esbuild';
 const directory = mkdtempSync(join(tmpdir(), 'ahnen-overview-tests-'));
 const output = join(directory, 'overview.mjs');
 after(() => rmSync(directory, { recursive: true, force: true }));
+const source = fileURLToPath(new URL('../ClientSrc/tree-overview.ts', import.meta.url));
 buildSync({
-  entryPoints: [fileURLToPath(new URL('../ClientSrc/tree-overview.ts', import.meta.url))],
+  stdin: {
+    contents: readFileSync(source, 'utf8') + '\nexport { compactBirthYear };',
+    resolveDir: fileURLToPath(new URL('../ClientSrc/', import.meta.url)),
+    loader: 'ts'
+  },
   bundle: true, platform: 'node', format: 'esm', outfile: output
 });
-const { overviewNodes, renderOverview } = await import(pathToFileURL(output).href);
+const { compactBirthYear, overviewNodes, renderOverview } = await import(pathToFileURL(output).href);
+
+test('compact labels show a birth marker only when a birth year is known', () => {
+  for (const deceased of [true, false, null]) {
+    assert.equal(compactBirthYear({ birthYear: 1901, deceased }), '* 1901');
+    assert.equal(compactBirthYear({ birthYear: null, deceased }), '');
+    assert.equal(compactBirthYear({ deceased }), '');
+  }
+  assert.equal(compactBirthYear(undefined), '');
+});
 
 const family = (id, partners, children) => ({ id, husb: partners[0], wife: partners[1], children });
 const data = (ids, fams) => ({ indis: ids.map(id => ({ id })), fams });
